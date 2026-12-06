@@ -1,0 +1,82 @@
+{
+  "R01": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:29"
+  },
+  "R02": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:30"
+  },
+  "R03": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:30"
+  },
+  "R04": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:30"
+  },
+  "R05": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:31"
+  },
+  "R06": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:31"
+  },
+  "R07": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:31"
+  },
+  "R08": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-02 21:32"
+  }
+}

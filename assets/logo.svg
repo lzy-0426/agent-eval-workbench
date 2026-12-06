@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="32" viewBox="0 0 200 32">
+  <rect x="0" y="4" width="24" height="24" rx="6" fill="#3370ff"/>
+  <path d="M7 16.5l3.5 3.5L17.5 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="21.5" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="600" fill="#1f2329">Agent 评测工作台</text>
+</svg>

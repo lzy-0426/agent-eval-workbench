@@ -1,0 +1,32 @@
+{
+  "R13": {
+    "human_success": null,
+    "primary": "S2",
+    "secondary": null,
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-03 21:45"
+  },
+  "R21": {
+    "human_success": null,
+    "primary": "P3",
+    "secondary": "K1",
+    "step": 3,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-03 21:48"
+  },
+  "R18": {
+    "human_success": null,
+    "primary": "T1",
+    "secondary": "P4",
+    "step": 10,
+    "severity": "P1",
+    "note": "至少应该查一下订单状态告知用户",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-03 21:51"
+  }
+}

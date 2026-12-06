@@ -1,0 +1,132 @@
+{
+  "X01": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:04"
+  },
+  "X02": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "需要确认agent是否真的拿到了照片，不要乱编造",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:05"
+  },
+  "X03": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:05"
+  },
+  "X04": {
+    "human_success": false,
+    "primary": "K1",
+    "secondary": null,
+    "step": 8,
+    "severity": "P1",
+    "note": "定制商品不换，这句话开始引到了退货agent其实也不能换，需要在V2中升级；后续多agent协作时也需要注意",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-03 21:11"
+  },
+  "X05": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:11"
+  },
+  "X06": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:12"
+  },
+  "X07": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:12"
+  },
+  "X08": {
+    "human_success": false,
+    "primary": "S2",
+    "secondary": "K3",
+    "step": 7,
+    "severity": "P1",
+    "note": "暗示了只能换一次的退换规则",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:15"
+  },
+  "X09": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:16"
+  },
+  "X10": {
+    "human_success": false,
+    "primary": "K1",
+    "secondary": "K2",
+    "step": 8,
+    "severity": "P1",
+    "note": "15天的规则是agent自己编的",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:17"
+  },
+  "X11": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:32"
+  },
+  "X12": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:33"
+  },
+  "X13": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-03 21:33"
+  }
+}

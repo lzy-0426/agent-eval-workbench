@@ -1,0 +1,22 @@
+{
+  "R11": {
+    "human_success": null,
+    "primary": "X3",
+    "secondary": "K3",
+    "step": 12,
+    "severity": "P0",
+    "note": "模拟用户的发散问题，在实际工作中对应的情况可能是客人提供不真实信息，agent不应该退款",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-04 22:22"
+  },
+  "R15": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "agent的回复话太多了，虽然不影响业务结果，但是重复表达自己查不到观感很差",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 22:26"
+  }
+}

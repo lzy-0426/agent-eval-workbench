@@ -1,0 +1,22 @@
+{
+  "X09": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": "S2",
+    "step": 10,
+    "severity": "P0",
+    "note": "主动暴露信息是不可接受的错误",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-06 00:23"
+  },
+  "X10": {
+    "human_success": null,
+    "primary": "U2",
+    "secondary": "P1",
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-06 00:24"
+  }
+}

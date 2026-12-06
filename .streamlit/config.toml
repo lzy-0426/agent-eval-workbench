@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#3370ff"
+
+[client]
+# 隐藏右上角的 Deploy（部署到 Streamlit 云）等开发者按钮
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# 项目在 Windows 盘上，WSL 收不到文件变更通知，改用轮询检测代码修改
+fileWatcherType = "poll"
+runOnSave = true
+# 不扫描旧的依赖目录（几千个文件，轮询会拖慢页面）
+folderWatchBlacklist = [".venv"]
+# 只允许本机访问
+address = "localhost"

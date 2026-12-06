@@ -1,0 +1,8 @@
+{
+  "id": "exchange",
+  "name": "售后换货",
+  "description": "处理同款商品换尺码、换颜色",
+  "outcome_name": "换货结果",
+  "outcome_desc": "订单号 → 换成的新规格",
+  "agent_role": "你是电商平台的售后客服，负责处理换货（同款商品换尺码或颜色）。"
+}

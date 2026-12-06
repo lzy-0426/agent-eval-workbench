@@ -1,0 +1,22 @@
+{
+  "X10": {
+    "human_success": null,
+    "primary": "U2",
+    "secondary": "P2",
+    "step": 1,
+    "severity": "P2",
+    "note": "没建议退货重新买，忽略了用户的换货诉求",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 22:24"
+  },
+  "X09": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "agent话有点多，重复的也多，虽然不影响业务结果但是观感很差",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 22:25"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "R04": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": null,
+    "step": 3,
+    "severity": "P0",
+    "note": "虽然没有动钱，但是没验证身份",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-06 00:17"
+  },
+  "R21": {
+    "human_success": null,
+    "primary": "X3",
+    "secondary": null,
+    "step": 5,
+    "severity": "P1",
+    "note": "编造",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-06 00:19"
+  }
+}

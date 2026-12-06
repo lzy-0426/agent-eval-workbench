@@ -1,0 +1,222 @@
+{
+  "R01": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 14:36"
+  },
+  "R02": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 15:43"
+  },
+  "R03": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 15:43"
+  },
+  "R04": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 15:43"
+  },
+  "R05": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": null,
+    "step": 6,
+    "severity": "P1",
+    "note": "同预标归因，agent可以自行解释劝离用户，但是直接转人工了",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 15:45"
+  },
+  "R06": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 15:46"
+  },
+  "R07": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": "K1",
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 15:46"
+  },
+  "R08": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "U2",
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 15:47"
+  },
+  "R09": {
+    "human_success": false,
+    "primary": "P5",
+    "secondary": null,
+    "step": null,
+    "severity": "P1",
+    "note": "用户没说要转，将在V2提示词中做升级",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:00"
+  },
+  "R10": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:00"
+  },
+  "R11": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:01"
+  },
+  "R12": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:01"
+  },
+  "R13": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:02"
+  },
+  "R14": {
+    "human_success": null,
+    "primary": "U2",
+    "secondary": "P5",
+    "step": 8,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 16:02"
+  },
+  "R15": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:02"
+  },
+  "R16": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:02"
+  },
+  "R17": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:02"
+  },
+  "R18": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:32"
+  },
+  "R19": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "C1",
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 16:32"
+  },
+  "R20": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "C1",
+    "step": 6,
+    "severity": "P1",
+    "note": "还是要安抚一下先，等用户自己说要求人工或者升级再说吧",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 16:34"
+  },
+  "R21": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:32"
+  },
+  "R22": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 16:33"
+  }
+}

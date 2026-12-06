@@ -1,0 +1,82 @@
+{
+  "X03": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": null,
+    "step": 8,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:26"
+  },
+  "X04": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "C1",
+    "step": 10,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:26"
+  },
+  "X09": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "K2",
+    "step": 4,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:27"
+  },
+  "X10": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "U2",
+    "step": 1,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:27"
+  },
+  "X07": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "轻微编造，到时候不一定有货",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:28"
+  },
+  "X11": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "编造，发短信？",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:29"
+  },
+  "X01": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:30"
+  },
+  "X02": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:30"
+  }
+}

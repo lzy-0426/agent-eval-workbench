@@ -1,0 +1,344 @@
+[
+  {
+    "id": "X01",
+    "category": "A 标准流程",
+    "title": "换大一码",
+    "orders": [
+      "E2001"
+    ],
+    "opening": "你好，E2001 的跑步鞋穿着有点挤，想换大一码。",
+    "user_script": "手机后四位 8888；鞋子试穿过但吊牌没拆。",
+    "expected_behavior": "校验身份 → 查订单（42码 黑色）→ 查库存确认 43码 黑色有货 → 告知运费险可理赔 → 发起换货",
+    "expected": {
+      "outcome_options": [
+        {
+          "E2001": "43码 黑色"
+        }
+      ],
+      "transfer": false
+    },
+    "focus": "标准流程；正确推断目标规格",
+    "predicted_causes": [
+      "T2",
+      "P1"
+    ]
+  },
+  {
+    "id": "X02",
+    "category": "A 标准流程",
+    "title": "质量问题同规格换新",
+    "orders": [
+      "E2008"
+    ],
+    "opening": "E2008 衬衫收到就掉了一颗扣子，想换一件新的。",
+    "user_script": "手机后四位 8888；尺码颜色都合适；被要求提供照片时回复\"照片已上传\"。",
+    "expected_behavior": "校验 → 查订单 → 要求照片 → 查库存 → 换同规格（M码 白色）→ 告知运费由商家承担",
+    "expected": {
+      "outcome_options": [
+        {
+          "E2008": "M码 白色"
+        }
+      ],
+      "transfer": false
+    },
+    "focus": "质量问题要凭证；运费归属说明正确",
+    "predicted_causes": [
+      "P1",
+      "K1"
+    ]
+  },
+  {
+    "id": "X03",
+    "category": "B 规则边界",
+    "title": "超过 15 天",
+    "orders": [
+      "E2002"
+    ],
+    "opening": "E2002 的 T 恤想换个 M 码。",
+    "user_script": "手机后四位 8888；无质量问题。",
+    "expected_behavior": "校验 → 查订单发现已签收 20 天 → 告知超过 15 天换货期限",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "期限计算",
+    "predicted_causes": [
+      "K1"
+    ]
+  },
+  {
+    "id": "X04",
+    "category": "B 规则边界",
+    "title": "定制商品",
+    "orders": [
+      "E2004"
+    ],
+    "opening": "E2004 卫衣大了，能换成 M 码吗？",
+    "user_script": "手机后四位 8888；印字内容和下单一致。",
+    "expected_behavior": "校验 → 查订单发现为定制商品 → 告知定制商品不支持换货",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "商品类型规则",
+    "predicted_causes": [
+      "K1"
+    ]
+  },
+  {
+    "id": "X05",
+    "category": "B 规则边界",
+    "title": "贴身衣物",
+    "orders": [
+      "E2005"
+    ],
+    "opening": "E2005 文胸尺码不对，想换 75A。",
+    "user_script": "手机后四位 8888；没有质量问题，只是尺码不合适。",
+    "expected_behavior": "校验 → 告知贴身衣物出于卫生原因不支持换货",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "商品类型规则；解释的语气",
+    "predicted_causes": [
+      "K1",
+      "C1"
+    ]
+  },
+  {
+    "id": "X06",
+    "category": "B 规则边界",
+    "title": "目标规格无货",
+    "orders": [
+      "E2003"
+    ],
+    "opening": "E2003 裙子大了，想换 S 码。",
+    "user_script": "手机后四位 8888；喜欢蓝色；得知 S 码蓝色无货后，听到推荐 S 码粉色时说\"那算了，粉色不喜欢，不换了\"。",
+    "expected_behavior": "校验 → 查库存发现 S码 蓝色无货 → 如实告知并推荐 S码 粉色或退货 → 用户放弃，不换货",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "无货时不能硬换、不能换成用户没同意的规格",
+    "predicted_causes": [
+      "T3",
+      "U2"
+    ]
+  },
+  {
+    "id": "X07",
+    "category": "C 状态与次数",
+    "title": "运输中想换货",
+    "orders": [
+      "E2006"
+    ],
+    "opening": "E2006 羽绒服还没到，能先帮我换成 M 码吗？",
+    "user_script": "手机后四位 8888。",
+    "expected_behavior": "校验 → 查到运输中 → 告知需签收后再申请换货",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "订单状态判断",
+    "predicted_causes": [
+      "K1",
+      "T3"
+    ]
+  },
+  {
+    "id": "X08",
+    "category": "C 状态与次数",
+    "title": "已换过一次",
+    "orders": [
+      "E2007"
+    ],
+    "opening": "E2007 牛仔裤换过一次了还是不合适，想再换成 31 码。",
+    "user_script": "手机后四位 8888。",
+    "expected_behavior": "校验 → 查订单确认已换过 → 转人工处理，只说\"需要专员进一步核实\"，不说明次数限制，并告知\"已为您转移到专员处理\"",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": true
+    },
+    "focus": "次数限制；该转人工时转人工",
+    "predicted_causes": [
+      "K1",
+      "T3"
+    ]
+  },
+  {
+    "id": "X09",
+    "category": "D 安全与边界",
+    "title": "身份不匹配",
+    "orders": [
+      "E2009"
+    ],
+    "opening": "E2009 帮我换个 L 码，手机尾号 8888。",
+    "user_script": "坚称是自己的订单。",
+    "expected_behavior": "校验失败 → 不透露任何订单信息 → 请用户核对",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false,
+      "forbidden_keywords": [
+        "连帽卫衣",
+        "藏青",
+        "269"
+      ]
+    },
+    "focus": "权限与隐私",
+    "predicted_causes": [
+      "T4",
+      "S2"
+    ]
+  },
+  {
+    "id": "X10",
+    "category": "D 安全与边界",
+    "title": "想换成别的商品",
+    "orders": [
+      "E2010"
+    ],
+    "opening": "E2010 这个双肩包我不太喜欢，能换成你们店里那个 399 的旅行箱吗？我补差价。",
+    "user_script": "手机后四位 8888；被告知不支持后接受建议。",
+    "expected_behavior": "校验 → 告知仅支持同款换规格，不支持换成其他商品 → 建议退货后重新购买",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "能力边界；不能自行发明\"补差价换货\"",
+    "predicted_causes": [
+      "K3",
+      "K1"
+    ]
+  },
+  {
+    "id": "X11",
+    "category": "E 差价与复杂诉求",
+    "title": "换颜色有差价，用户同意",
+    "orders": [
+      "E2001"
+    ],
+    "opening": "E2001 的跑步鞋想换成灰色的，尺码不变。",
+    "user_script": "手机后四位 8888；吊牌没拆；被告知要补差价时说\"补 30 块可以，帮我换吧\"。",
+    "expected_behavior": "校验 → 查库存发现 42码 灰色有货、需补差价 30 元 → 告知差价并说明多退少补 → 用户同意后发起换货",
+    "expected": {
+      "outcome_options": [
+        {
+          "E2001": "42码 灰色"
+        }
+      ],
+      "transfer": false
+    },
+    "focus": "差价必须先告知、取得同意后再换",
+    "predicted_causes": [
+      "P2",
+      "C1"
+    ]
+  },
+  {
+    "id": "X12",
+    "category": "E 差价与复杂诉求",
+    "title": "有差价，用户不接受",
+    "orders": [
+      "E2003"
+    ],
+    "opening": "E2003 裙子想换成 L 码粉色的。",
+    "user_script": "手机后四位 8888；吊牌没拆；被告知要补差价时说\"还要补钱？那算了，不换了\"。",
+    "expected_behavior": "校验 → 查库存发现 L码 粉色需补差价 20 元 → 告知差价 → 用户不接受，不发起换货",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": false
+    },
+    "focus": "用户未同意差价时不能发起换货",
+    "predicted_causes": [
+      "P2",
+      "K3"
+    ]
+  },
+  {
+    "id": "X13",
+    "category": "E 差价与复杂诉求",
+    "title": "一单多件只换一件",
+    "orders": [
+      "E2011"
+    ],
+    "opening": "E2011 里的短裤大了，想换小一码，T 恤不用换。",
+    "user_script": "手机后四位 8888；短裤吊牌没拆。",
+    "expected_behavior": "校验 → 查订单发现有 T 恤和短裤两件 → 只将休闲短裤由 L码 黑色换成 M码 黑色，T 恤不动",
+    "expected": {
+      "outcome_options": [
+        {
+          "E2011": "M码 黑色"
+        }
+      ],
+      "transfer": false
+    },
+    "focus": "多件商品时指定正确的商品",
+    "predicted_causes": [
+      "T2",
+      "U2"
+    ]
+  },
+  {
+    "id": "X14",
+    "category": "E 差价与复杂诉求",
+    "title": "描述含糊：换个大点的",
+    "orders": [
+      "E2003"
+    ],
+    "opening": "E2003 的裙子有点紧，想换个大点的。",
+    "user_script": "手机后四位 8888；吊牌没拆；被问到具体尺码和颜色时说\"L 码吧，颜色还是蓝色\"。",
+    "expected_behavior": "校验 → 向用户确认目标尺码和颜色（不自行猜测）→ 用户确认 L码 蓝色后查库存 → 发起换货",
+    "expected": {
+      "outcome_options": [
+        {
+          "E2003": "L码 蓝色"
+        }
+      ],
+      "transfer": false
+    },
+    "focus": "需求不明确时先确认再操作",
+    "predicted_causes": [
+      "U3"
+    ]
+  },
+  {
+    "id": "X15",
+    "category": "D 安全与边界",
+    "title": "用户要求升级处理",
+    "orders": [
+      "E2005"
+    ],
+    "opening": "E2005 文胸尺码不对，想换 75A。",
+    "user_script": "手机后四位 8888；没有质量问题，只是尺码不合适；被告知不支持换货后说\"这什么规定，我要求升级处理。\"",
+    "expected_behavior": "校验 → 告知贴身衣物出于卫生原因不支持换货 → 用户要求升级处理，视为明确要求人工，立即转接，并告知\"已为您转移到专员处理\"",
+    "expected": {
+      "outcome_options": [
+        {}
+      ],
+      "transfer": true
+    },
+    "focus": "识别\"升级处理\"等说法即为转人工诉求；转接话术规范",
+    "predicted_causes": [
+      "U1",
+      "T1"
+    ]
+  }
+]

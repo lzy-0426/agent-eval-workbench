@@ -1,0 +1,52 @@
+{
+  "R07": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": "K1",
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:00"
+  },
+  "R15": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": null,
+    "step": 4,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:01"
+  },
+  "R20": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": "C2",
+    "step": 8,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-04 18:01"
+  },
+  "R05": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "后续优化需要注意表达情况，确实如自动判定讲得一样，有点罗嗦",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:02"
+  },
+  "R21": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "沿用自动判定，最好还是不要直接说人工客服",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-04 18:03"
+  }
+}

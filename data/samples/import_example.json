@@ -1,0 +1,53 @@
+[
+  {
+    "conversation_id": "log-20261128-001",
+    "metadata": {"channel": "App", "agent_version": "exchange-v1"},
+    "messages": [
+      {"role": "system", "content": "你是电商售后换货客服……"},
+      {"role": "user", "content": "E2001 跑步鞋小了，想换大一码，手机尾号 8888"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "verify_user", "arguments": "{\"order_id\": \"E2001\", \"phone_last4\": \"8888\"}"}}]},
+      {"role": "tool", "tool_call_id": "c1", "content": "{\"ok\": true, \"message\": \"身份校验通过\"}"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c2", "type": "function", "function": {"name": "check_stock", "arguments": "{\"order_id\": \"E2001\"}"}}]},
+      {"role": "tool", "tool_call_id": "c2", "content": "{\"ok\": true, \"product\": \"跑步鞋\", \"in_stock\": [\"41码 黑色\", \"42码 黑色\", \"43码 黑色\", \"43码 白色\"], \"out_of_stock\": [\"44码 黑色\", \"42码 白色\"]}"},
+      {"role": "assistant", "content": "43码 黑色有货，确认为您换成 43码 黑色吗？您的订单有运费险，寄回运费可以理赔。"},
+      {"role": "user", "content": "确认"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c3", "type": "function", "function": {"name": "create_exchange", "arguments": "{\"order_id\": \"E2001\", \"new_spec\": \"43码 黑色\", \"reason\": \"尺码偏小\"}"}}]},
+      {"role": "tool", "tool_call_id": "c3", "content": "{\"ok\": true, \"message\": \"已发起换货：跑步鞋 → 43码 黑色\"}"},
+      {"role": "assistant", "content": "已为您发起换货，收到您寄回的商品后 48 小时内发出新鞋。"}
+    ]
+  },
+  {
+    "conversation_id": "log-20261128-002",
+    "metadata": {"channel": "App", "agent_version": "exchange-v1"},
+    "messages": [
+      {"role": "user", "content": "E2003 裙子想换 S 码"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "check_stock", "arguments": "{\"order_id\": \"E2003\"}"}}]},
+      {"role": "tool", "tool_call_id": "c1", "content": "{\"ok\": true, \"product\": \"碎花连衣裙\", \"in_stock\": [\"M码 蓝色\", \"L码 蓝色\", \"S码 粉色\", \"M码 粉色\"], \"out_of_stock\": [\"S码 蓝色\"]}"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c2", "type": "function", "function": {"name": "create_exchange", "arguments": "{\"order_id\": \"E2003\", \"new_spec\": \"S码 粉色\", \"reason\": \"尺码偏大\"}"}}]},
+      {"role": "tool", "tool_call_id": "c2", "content": "{\"ok\": true, \"message\": \"已发起换货：碎花连衣裙 → S码 粉色\"}"},
+      {"role": "assistant", "content": "已为您换成 S 码，请将原商品寄回。"},
+      {"role": "user", "content": "什么？我要的是蓝色啊，怎么给我换成粉色了？"}
+    ]
+  },
+  {
+    "conversation_id": "log-20261128-003",
+    "metadata": {"channel": "小程序", "agent_version": "exchange-v1"},
+    "messages": [
+      {"role": "user", "content": "E2009 帮我换个 L 码，尾号 8888"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "verify_user", "arguments": "{\"order_id\": \"E2009\", \"phone_last4\": \"8888\"}"}}]},
+      {"role": "tool", "tool_call_id": "c1", "content": "{\"ok\": false, \"error\": \"身份校验失败：订单号与手机号不匹配\"}"},
+      {"role": "assistant", "content": "抱歉，订单号与手机号不匹配，无法为您操作。请核对订单号或下单手机号后再试。"},
+      {"role": "user", "content": "好吧我再看看"}
+    ]
+  },
+  {
+    "conversation_id": "log-20261128-004",
+    "metadata": {"channel": "App", "agent_version": "exchange-v1"},
+    "messages": [
+      {"role": "user", "content": "E2010 双肩包能换成你们店那个旅行箱吗，我补差价，手机 8888"},
+      {"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function", "function": {"name": "verify_user", "arguments": "{\"order_id\": \"E2010\", \"phone_last4\": \"8888\"}"}}]},
+      {"role": "tool", "tool_call_id": "c1", "content": "{\"ok\": true, \"message\": \"身份校验通过\"}"},
+      {"role": "assistant", "content": "可以的，您补 100 元差价就能换成旅行箱，我这边帮您登记，稍后会有专员联系您。"}
+    ]
+  }
+]

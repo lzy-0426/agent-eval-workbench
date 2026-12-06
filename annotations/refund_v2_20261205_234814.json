@@ -1,0 +1,12 @@
+{
+  "R15": {
+    "human_success": null,
+    "primary": "P5",
+    "secondary": null,
+    "step": 6,
+    "severity": "P1",
+    "note": "没要求转人工但是转了",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-06 00:21"
+  }
+}
