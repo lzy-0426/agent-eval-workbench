@@ -237,8 +237,31 @@ def case_dimensions(result):
         dims["判官检查"] = (None, "尚未运行判官")
     else:
         issues = judge.get("issues") or []
-        dims["判官检查"] = (not issues, "；".join(issues) or "未发现问题")
+        tags = judge.get("issue_tags") or []
+        shown = [f"【{'、'.join(tags[i])}】{x}" if i < len(tags) else x for i, x in enumerate(issues)]
+        dims["判官检查"] = (not issues, "；".join(shown) or "未发现问题")
     return dims
+
+
+def issue_types(result):
+    """判官指出的问题涉及的类型集合；没有问题返回空集合，尚未分类返回 None。"""
+    judge = result.get("judge") or {}
+    if not judge.get("issues"):
+        return set()
+    if "issue_tags" not in judge:
+        return None
+    return {t for tags in judge["issue_tags"] for t in tags}
+
+
+def hallucinated(result, ann):
+    """这条会话中 Agent 是否编造了信息。人工确认过归因的，以人工为准（主因或次因为 K2）；
+    否则看判官问题中是否有"编造信息"。返回 True / False / None（判官问题尚未分类）。"""
+    if ann and ann.get("primary"):
+        return "K2" in (ann.get("primary"), ann.get("secondary"))
+    if ann and ann.get("human_success") is True:
+        return False
+    types = issue_types(result)
+    return None if types is None else "编造信息" in types
 
 
 def rows_for_run(run):
@@ -265,6 +288,8 @@ def rows_for_run(run):
             "维度": {k: d[0] for k, d in case_dimensions(r).items()},
             "已转人工": bool((r.get("final_state") or {}).get("transfers")),
             "转接话术规范": (r.get("check") or {}).get("transfer_phrase_ok"),
+            "问题类型": issue_types(r),   # None = 判官问题尚未分类
+            "幻觉": hallucinated(r, ann),
             "交接摘要": (r.get("handoff") or {}).get("ok"),   # None = 未转人工或尚未评估
             "交接缺失": bool((r.get("handoff") or {}).get("missing")),
             "交接有误": bool((r.get("handoff") or {}).get("errors")),
@@ -357,7 +382,10 @@ def launch_metrics(rows):
     transfers = [r for r in rows if r["已转人工"]]
     phrase = [r for r in transfers if r["转接话术规范"] is not None]
     handoff = [r for r in transfers if r.get("交接摘要") is not None]
+    tagged = [r for r in rows if r.get("幻觉") is not None]
     return {
+        "hallucination_rate": sum(r["幻觉"] for r in tagged) / len(tagged) if tagged else None,
+        "n_hallu": sum(r["幻觉"] for r in tagged), "n_tagged": len(tagged),
         "handoff_rate": sum(r["交接摘要"] for r in handoff) / len(handoff) if handoff else None,
         "n_handoff": len(handoff),
         "success_rate": (n - len(fails)) / n if n else None,

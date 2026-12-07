@@ -57,21 +57,22 @@ with batch_card:
             if run.get("rechecks"):
                 st.caption("重新判定记录：" + "；".join(f"{x['at']}" for x in run["rechecks"]))
 
-    if run.get("source") == "test":
-        from src.runner import needs_handoff
-        todo = needs_handoff(run)
-        if todo:
+    if run.get("source") in ("test", "import"):
+        from src.runner import needs_handoff, needs_issue_tags
+        n_h, n_t = len(needs_handoff(run)), len(needs_issue_tags(run))
+        if n_h or n_t:
             from src.llm import has_key
+            parts = ([f"{n_h} 条转人工会话的交接摘要"] if n_h else []) + ([f"{n_t} 条会话的判官问题分类"] if n_t else [])
             c_a, c_b = st.columns([3, 1.2], vertical_alignment="center")
-            c_a.html(f"<div style='font-size:13px;color:{INK_3}'>本批次有 {len(todo)} 条转人工的会话还没有评估交接摘要"
-                     "（这项评估是后来新增的）。补评不重跑对话、不改变成败结论，每条调用一次判官模型。</div>")
-            if c_b.button(f"补评交接摘要（{len(todo)} 条）", width="stretch"):
+            c_a.html(f"<div style='font-size:13px;color:{INK_3}'>本批次还缺少后来新增的评估：{'、'.join(parts)}"
+                     "（用于交接摘要合格率、幻觉率）。补评不重跑对话、不改变成败结论，每条调用一次判官模型。</div>")
+            if c_b.button(f"补充评估（{n_h + n_t} 条）", width="stretch"):
                 if not has_key():
                     st.warning("未配置模型 Key，无法补评。")
                 else:
-                    from src.runner import handoff_run
+                    from src.runner import backfill_run
                     bar = st.progress(0.0, text="评估中…")
-                    handoff_run(run, progress=lambda n, t, _: bar.progress(n / t, text=f"已评估 {n} / {t}"))
+                    backfill_run(run, progress=lambda n, t, _: bar.progress(n / t, text=f"已完成 {n} / {t}"))
                     st.rerun()
 
     if run.get("source") == "import" and any(not (r.get("judge") or {}).get("done") for r in run["results"]):

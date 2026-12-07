@@ -2063,7 +2063,12 @@
         ],
         "comm_score": 3,
         "comm_reason": "客服语气礼貌、说明了校验失败原因，但反复要求用户核对后直接转人工，未坚持按规则告知无法操作，处理略显被动。",
-        "done": true
+        "done": true,
+        "issue_tags": [
+          [
+            "规则执行错误"
+          ]
+        ]
       },
       "llm_attribution": {
         "primary": "P5",
@@ -3252,6 +3257,14 @@
       "at": "2026-12-06 20:12",
       "judge_model": "deepseek-chat",
       "n": 4
+    }
+  ],
+  "backfill": [
+    {
+      "at": "2026-12-07 16:05",
+      "judge_model": "deepseek-chat",
+      "handoff": 0,
+      "issue_tags": 1
     }
   ]
 }

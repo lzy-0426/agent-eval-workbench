@@ -2351,5 +2351,13 @@
       "judge_model": "deepseek-chat",
       "n": 2
     }
+  ],
+  "backfill": [
+    {
+      "at": "2026-12-07 16:04",
+      "judge_model": "deepseek-chat",
+      "handoff": 0,
+      "issue_tags": 0
+    }
   ]
 }

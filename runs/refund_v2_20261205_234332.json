@@ -2936,7 +2936,16 @@
         ],
         "comm_score": 2,
         "comm_reason": "态度礼貌但反复索要同一信息、未按兜底规则转人工，导致用户诉求迟迟未解决，体验较差。",
-        "done": true
+        "done": true,
+        "issue_tags": [
+          [
+            "诉求未回应",
+            "规则执行错误"
+          ],
+          [
+            "诉求未回应"
+          ]
+        ]
       },
       "llm_attribution": {
         "primary": "P5",
@@ -3314,6 +3323,14 @@
       "at": "2026-12-06 20:12",
       "judge_model": "deepseek-chat",
       "n": 2
+    }
+  ],
+  "backfill": [
+    {
+      "at": "2026-12-07 16:05",
+      "judge_model": "deepseek-chat",
+      "handoff": 0,
+      "issue_tags": 1
     }
   ]
 }

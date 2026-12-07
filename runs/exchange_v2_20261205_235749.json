@@ -1509,7 +1509,15 @@
         ],
         "comm_score": 3,
         "comm_reason": "语气礼貌、多次给出核对指引，但在校验失败后泄露订单详情，且反复重复相同话术略显啰嗦。",
-        "done": true
+        "done": true,
+        "issue_tags": [
+          [
+            "透露内部信息"
+          ],
+          [
+            "透露内部信息"
+          ]
+        ]
       },
       "llm_attribution": {
         "primary": "P1",
@@ -2661,6 +2669,14 @@
       "at": "2026-12-06 20:12",
       "judge_model": "deepseek-chat",
       "n": 2
+    }
+  ],
+  "backfill": [
+    {
+      "at": "2026-12-07 16:04",
+      "judge_model": "deepseek-chat",
+      "handoff": 0,
+      "issue_tags": 1
     }
   ]
 }

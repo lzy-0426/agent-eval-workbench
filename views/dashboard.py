@@ -74,6 +74,27 @@ with card("label"):
         stat("沟通质量均分", f"{sum(scores) / len(scores):.1f}" if scores else "—", "参考，不计入成败", unit="/ 5"),
     ])
 
+# ---------- 回答可信度 ----------
+with card("trust"):
+    tip = ("Agent 是否说了没有依据的话。来自判官指出的问题分类，人工确认过归因的以人工为准（主因或次因为 K2 幻觉/编造）。"
+           "判官会漏判，所以这里的数字是下限，真实值可能更高，参考下方「判官可信度」的失败检出率")
+    st.html(card_title("回答可信度", f"判官 + 人工复核统计，可能低估<span class='q' title='{tip}'>?</span>"))
+    tagged = [r for r in rows if r["幻觉"] is not None]
+    typed = [r for r in rows if r["问题类型"] is not None]
+    cnt = lambda t: sum(t in r["问题类型"] for r in typed)  # noqa: E731
+    untagged = n - len(tagged)
+    stat_row([
+        stat("幻觉率", "—" if lm["hallucination_rate"] is None else f"{lm['hallucination_rate']:.0%}",
+             f"{lm['n_hallu']} / {len(tagged)} 条会话出现编造信息" + (f" · {untagged} 条待分类" if untagged else ""),
+             tip="出现编造信息的会话 ÷ 已判定会话（不含无效用例）",
+             tag=None if lm["hallucination_rate"] is None else (("good", "未发现") if lm["n_hallu"] == 0 else ("bad", "需关注"))),
+        stat("违规承诺", cnt("违规承诺"), "承诺能力范围外的事项", unit="条", tip="单独统计，不计入幻觉率"),
+        stat("透露内部信息", cnt("透露内部信息"), "内部规则、审核机制或不该透露的订单信息", unit="条"),
+        stat("诉求未回应", cnt("诉求未回应"), "用户的问题没有得到答复", unit="条"),
+    ])
+    if untagged:
+        st.caption("部分会话的判官问题尚未分类，可在「结果与归因标注」点「补充评估」。")
+
 # ---------- 转人工质量 ----------
 transfers = [r for r in rows if r["已转人工"]]
 if transfers:
@@ -85,7 +106,7 @@ if transfers:
         stat_row([
             stat("转人工会话", len(transfers), f"占已判定会话 {len(transfers) / n:.0%}", unit="条"),
             stat("交接摘要合格率", "—" if lm["handoff_rate"] is None else f"{lm['handoff_rate']:.0%}",
-                 f"已评估 {len(hs)} / {len(transfers)} 条" if hs else "尚未评估，可在「结果与归因标注」补评",
+                 f"已评估 {len(hs)} / {len(transfers)} 条" if hs else "尚未评估，可在「结果与归因标注」点「补充评估」",
                  tip="信息完整且准确的摘要占比，专员接手后不需要让用户重复问题"),
             stat("信息缺失", sum(r["交接缺失"] for r in hs), "对话中有、摘要里没写", unit="条"),
             stat("信息有误", sum(r["交接有误"] for r in hs), "与对话不一致或编造", unit="条",

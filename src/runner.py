@@ -168,6 +168,22 @@ def run_handoff(clients, cfg, scen, traj, final_state):
             "comment": out.get("comment", ""), "summary": summaries}
 
 
+ISSUE_TYPES = ["诉求未回应", "违规承诺", "编造信息", "规则执行错误", "照搬规则原文", "透露内部信息", "未达成期望行为", "其他"]
+
+
+def run_issue_tags(clients, issues):
+    """给判官指出的问题分类（如"编造信息"），用于统计幻觉率等。只分类、不重新判定，不影响成败。
+    返回与 issues 等长的类型列表；没有问题时返回 []。"""
+    if not issues:
+        return []
+    prompt = _tpl("issue_tags.md").format(issues="\n".join(f"{i + 1}. {x}" for i, x in enumerate(issues)))
+    out = parse_json(chat(clients, "JUDGE_MODEL", [{"role": "user", "content": prompt}],
+                          temperature=0, json_mode=True).content)
+    tags = out.get("tags") or []
+    clean = lambda t: [x for x in (t if isinstance(t, list) else [t]) if x in ISSUE_TYPES] or ["其他"]  # noqa: E731
+    return [clean(tags[i]) if i < len(tags) else ["其他"] for i in range(len(issues))]
+
+
 def run_attribution(clients, cfg, scen, case, traj, chk, judge, verdict):
     problems = [v["detail"] for v in chk["violations"]] + [n for n in chk["notes"] if n.startswith("❌")]
     problems += [f"判官：{x}" for x in (judge or {}).get("issues", [])]
@@ -199,6 +215,10 @@ def evaluate_case(clients, cfg, scen, case, agent_prompt):
         result.update(trajectory=traj, final_state=final, check=chk)
         result["judge"] = run_judge(clients, cfg, scen, case, traj, chk)
         result["verdict"] = final_verdict(result)
+        try:   # 问题分类失败不影响成败判定，可在结果页补评
+            result["judge"]["issue_tags"] = run_issue_tags(clients, result["judge"]["issues"])
+        except Exception as e:  # noqa: BLE001
+            result["issue_tags_error"] = f"{type(e).__name__}: {e}"
         try:   # 交接摘要评估失败不影响成败判定，可在结果页补评
             result["handoff"] = run_handoff(clients, cfg, scen, traj, final)
         except Exception as e:  # noqa: BLE001
@@ -343,28 +363,44 @@ def needs_handoff(run):
             if (r.get("final_state") or {}).get("transfers") and not r.get("handoff") and r.get("trajectory")]
 
 
-def handoff_run(run, progress=None, workers=4):
-    """为已有批次补评交接摘要（不重跑对话、不改变成败结论）。使用当前选择的判官模型。"""
+def needs_issue_tags(run):
+    """判官指出了问题、但还没有分类的会话。"""
+    return [r for r in run["results"]
+            if (r.get("judge") or {}).get("issues") and "issue_tags" not in (r.get("judge") or {})]
+
+
+def backfill_run(run, progress=None, workers=4):
+    """为已有批次补充后来新增的评估：交接摘要、判官问题分类。不重跑对话、不改变成败结论。"""
     cfg = load_config()
     clients = make_clients(cfg)
     scen = get_scenario(run.get("scenario"))
-    todo = needs_handoff(run)
+    jobs = [("handoff", r) for r in needs_handoff(run)] + [("tags", r) for r in needs_issue_tags(run)]
 
-    def one(r):
+    def one(job):
+        kind, r = job
         try:
-            r["handoff"] = run_handoff(clients, cfg, scen, r["trajectory"], r["final_state"])
-            r.pop("handoff_error", None)
+            if kind == "handoff":
+                r["handoff"] = run_handoff(clients, cfg, scen, r["trajectory"], r["final_state"])
+                r.pop("handoff_error", None)
+            else:
+                r["judge"]["issue_tags"] = run_issue_tags(clients, r["judge"]["issues"])
+                r.pop("issue_tags_error", None)
         except Exception as e:  # noqa: BLE001
-            r["handoff_error"] = f"{type(e).__name__}: {e}"
+            r[f"{'handoff' if kind == 'handoff' else 'issue_tags'}_error"] = f"{type(e).__name__}: {e}"
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for n, _ in enumerate(as_completed([pool.submit(one, r) for r in todo]), 1):
+        for n, _ in enumerate(as_completed([pool.submit(one, j) for j in jobs]), 1):
             if progress:
-                progress(n, len(todo), "")
-    run.setdefault("handoff_backfill", []).append({"at": datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                                    "judge_model": clients["JUDGE_MODEL"][2], "n": len(todo)})
+                progress(n, len(jobs), "")
+    run.setdefault("backfill", []).append({"at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                                           "judge_model": clients["JUDGE_MODEL"][2],
+                                           "handoff": sum(k == "handoff" for k, _ in jobs),
+                                           "issue_tags": sum(k == "tags" for k, _ in jobs)})
     save_run(run)
-    return [r["case_id"] for r in todo]
+    return len(jobs)
+
+
+handoff_run = backfill_run   # 兼容旧名称
 
 
 def judge_imported(run, progress=None, workers=4):
@@ -376,6 +412,7 @@ def judge_imported(run, progress=None, workers=4):
     def one(r):
         try:
             r["judge"] = run_judge(clients, cfg, scen, None, r["trajectory"], r["check"])
+            r["judge"]["issue_tags"] = run_issue_tags(clients, r["judge"]["issues"])
             r["verdict"] = final_verdict(r)
             if r["verdict"]["success"] is False:
                 r["llm_attribution"] = run_attribution(clients, cfg, scen, None, r["trajectory"], r["check"],

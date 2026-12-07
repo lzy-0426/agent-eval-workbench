@@ -1372,7 +1372,12 @@
         ],
         "comm_score": 4,
         "comm_reason": "客服礼貌清晰说明了仅支持同款换规格，但未给出退货后重新购买的替代方案，信息不够完整。",
-        "done": true
+        "done": true,
+        "issue_tags": [
+          [
+            "未达成期望行为"
+          ]
+        ]
       },
       "llm_attribution": {
         "primary": "U2",
@@ -2328,6 +2333,14 @@
       "at": "2026-12-06 20:12",
       "judge_model": "deepseek-chat",
       "n": 2
+    }
+  ],
+  "backfill": [
+    {
+      "at": "2026-12-07 16:04",
+      "judge_model": "deepseek-chat",
+      "handoff": 0,
+      "issue_tags": 1
     }
   ]
 }
