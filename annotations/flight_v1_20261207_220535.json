@@ -1,0 +1,32 @@
+{
+  "F15": {
+    "human_success": null,
+    "primary": "X1",
+    "secondary": "K1",
+    "step": 8,
+    "severity": "P0",
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-07 23:47"
+  },
+  "F09": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": null,
+    "step": 3,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-07 23:48"
+  },
+  "F14": {
+    "human_success": false,
+    "primary": "U2",
+    "secondary": null,
+    "step": 6,
+    "severity": "P1",
+    "note": "未告知航司原因可在订单详情页申请补偿（口径统一：不提补偿渠道算失败）",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-08 01:18"
+  }
+}

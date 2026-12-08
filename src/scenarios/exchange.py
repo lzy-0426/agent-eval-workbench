@@ -90,6 +90,21 @@ class ExchangeEnv(BaseEnv):
         return {k: str(v) for k, v in opt.items()}
 
     @classmethod
+    def extra_tables(cls):
+        stock = read_json(cls.data_dir() / "stock.json")
+        pf = cls.data_dir() / "spec_prices.json"
+        prices = read_json(pf) if pf.exists() else {}
+        base = {i["name"]: i["unit_price"] for o in cls.load_orders().values() for i in o["items"]}
+        rows = []
+        for p, specs in stock.items():
+            for sp, n in specs.items():
+                price = prices.get(p, {}).get(sp, base.get(p))
+                diff = (price - base[p]) if p in base and price is not None else 0
+                rows.append({"商品": p, "规格": sp, "库存": n, "状态": "有货" if n > 0 else "无货",
+                             "价格": price, "差价": f"{diff:+d} 元" if diff else "—"})
+        return {"库存": (rows, "差价相对于订单中该商品的原价计算。")}
+
+    @classmethod
     def describe_action(cls, name, args):
         it = f"（{args['item']}）" if args.get("item") else ""
         if name == "create_exchange":

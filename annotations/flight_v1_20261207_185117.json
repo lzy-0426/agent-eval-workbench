@@ -1,0 +1,42 @@
+{
+  "F15": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": "K1",
+    "step": 8,
+    "severity": "P0",
+    "note": "资损",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-07 23:46"
+  },
+  "F09": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": "U2",
+    "step": 3,
+    "severity": "P1",
+    "note": "应转未转",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-07 23:45"
+  },
+  "F05": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": "P1",
+    "step": 4,
+    "severity": "P0",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-08 00:23"
+  },
+  "F14": {
+    "human_success": null,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "客服已告知补偿渠道，保持通过（2026-12-08 修正误标）",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-08 01:18"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "F09": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": "K2",
+    "step": 5,
+    "severity": "P1",
+    "note": "应该转",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-08 01:05"
+  }
+}

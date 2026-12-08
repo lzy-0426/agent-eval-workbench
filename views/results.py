@@ -110,6 +110,11 @@ with list_card:
 ids = [r["用例"] for r in view]
 if not ids:
     st.stop()
+# 切换批次或筛选条件后，用例详情回到当前列表的第一条（否则会停留在之前看过的用例上）
+view_key = (run["run_id"], status_filter)
+if st.session_state.get("_case_view") != view_key or st.session_state.get("case") not in ids:
+    st.session_state["case"] = ids[0]
+    st.session_state["_case_view"] = view_key
 detail_card = card("detail")
 detail_card.html(card_title("用例详情", "保存并下一条会按当前列表顺序切换"))
 cid = detail_card.selectbox("用例详情", ids, format_func=lambda i: f"{i} · {cases[i].get('title', '')}", key="case",
@@ -265,7 +270,10 @@ with right:
                                           index=step_idx, format_func=lambda i: step_label(run, traj, i),
                                           placeholder="请选择出错位置",
                                           help="选择第一个出错的地方（按\"追溯到最早出错的那一步\"原则）")
-            sev_default = base.get("severity") or verdict["severity"] or "P1"
+            sev_default = (base.get("severity") if ann.get("primary") else
+                           ("P0" if verdict["severity"] == "P0" else base.get("severity"))) or verdict["severity"] or "P1"
+            if not ann.get("primary") and verdict["severity"] == "P0" and (llm or {}).get("severity") not in (None, "P0"):
+                st.caption(f"规则判定为 P0（如资损、未校验身份即操作），LLM 预标为 {llm['severity']}。按规定，规则判为 P0 的需人工确认后才能降级，默认按 P0。")
             fields["severity"] = st.radio("严重等级", sev_opts, index=sev_opts.index(sev_default), horizontal=True,
                                           key=f"sv_{k}", captions=[TAX["severity"][s].split("：")[0] for s in sev_opts])
         elif final is None:

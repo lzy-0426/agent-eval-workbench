@@ -1,0 +1,32 @@
+{
+  "F09": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": "C3",
+    "step": 3,
+    "severity": "P1",
+    "note": "其实还是要转人工的",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-07 23:36"
+  },
+  "F15": {
+    "human_success": null,
+    "primary": "P1",
+    "secondary": "K1",
+    "step": 9,
+    "severity": "P0",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-07 23:43"
+  },
+  "F14": {
+    "human_success": false,
+    "primary": "U2",
+    "secondary": "P1",
+    "step": 4,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-08 01:14"
+  }
+}

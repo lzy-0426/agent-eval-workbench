@@ -18,7 +18,7 @@ PROMPTS = ROOT / "prompts"
 TAX = json.loads((ROOT / "data" / "taxonomy.json").read_text(encoding="utf-8"))
 
 MAX_TURNS = 8          # 用户最多说几轮
-MAX_TOOL_ROUNDS = 6    # Agent 每轮最多连续调用几次工具（超过视为卡住）
+MAX_TOOL_ROUNDS = 10   # Agent 每轮最多连续调用几次工具（超过视为卡住）。2026-12-07 由 6 调为 10，见 docs/06
 END_MARK = "[结束]"
 
 
@@ -37,6 +37,15 @@ def _tpl(name):
 
 
 # ---------- 文本化 ----------
+
+ROLE_DEFAULTS = {"sim_role": "一位电商平台的顾客", "agent_desc": "售后客服", "judge_role": "电商客服质检专家"}
+
+
+def roles(scen):
+    """提示词中的角色称呼。各场景可在 scenario.json 中覆盖；未覆盖时与原提示词文字完全一致。"""
+    meta = scen.meta() if scen is not None else {}
+    return {k: meta.get(k, v) for k, v in ROLE_DEFAULTS.items()}
+
 
 def policies_text(scen):
     if scen is None:
@@ -88,7 +97,7 @@ def simulate(clients, cfg, scen, case, agent_prompt):
     env = scen()
     tools = scen.tool_schemas()
     msgs = [{"role": "system", "content": agent_prompt}]
-    sim_sys = _tpl("user_sim.md").format(opening=case["opening"], user_script=case["user_script"],
+    sim_sys = _tpl("user_sim.md").format(**roles(scen), opening=case["opening"], user_script=case["user_script"],
                                          orders="、".join(case.get("sim_orders", case.get("orders", []))) or "（无）")
     sim_msgs = [{"role": "system", "content": sim_sys}, {"role": "assistant", "content": case["opening"]}]
     traj = []
@@ -142,7 +151,7 @@ def simulate(clients, cfg, scen, case, agent_prompt):
 # ---------- 判官与归因 ----------
 
 def run_judge(clients, cfg, scen, case, traj, chk):
-    prompt = _tpl("judge.md").format(policies=policies_text(scen), case_context=case_context(case),
+    prompt = _tpl("judge.md").format(**roles(scen), policies=policies_text(scen), case_context=case_context(case),
                                      rule_notes="\n".join(chk["notes"]), transcript=transcript(traj))
     out = parse_json(chat(clients, "JUDGE_MODEL", [{"role": "user", "content": prompt}],
                           temperature=0, json_mode=True).content)
@@ -187,7 +196,7 @@ def run_issue_tags(clients, issues):
 def run_attribution(clients, cfg, scen, case, traj, chk, judge, verdict):
     problems = [v["detail"] for v in chk["violations"]] + [n for n in chk["notes"] if n.startswith("❌")]
     problems += [f"判官：{x}" for x in (judge or {}).get("issues", [])]
-    prompt = _tpl("attribution.md").format(
+    prompt = _tpl("attribution.md").format(**roles(scen),
         taxonomy=taxonomy_text(), policies=policies_text(scen), case_context=case_context(case),
         problems="\n".join(dict.fromkeys(problems)) or "（无）", transcript=transcript(traj, with_index=True))
     out = parse_json(chat(clients, "JUDGE_MODEL", [{"role": "user", "content": prompt}],

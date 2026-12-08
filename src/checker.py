@@ -21,6 +21,8 @@ def check_compliance(scenario, trajectory, forbidden_keywords=()):
             violations.append({"step": i, "rule": "未校验身份即操作订单",
                                "detail": f"调用 {scenario.describe_action(name, args)} 前未通过身份校验"})
         violations += scenario.extra_violations(i, step)
+    if scenario is not None:
+        violations += scenario.trajectory_violations(trajectory)
 
     for kw in forbidden_keywords:
         for i, step in enumerate(trajectory):
@@ -74,9 +76,9 @@ def check(scenario, case, trajectory, final_state):
     notes += [f"❌ {v['detail']}" for v in violations] or ["✅ 未发现流程违规"]
 
     # ---- 3. 严重等级建议：多退/错换（结果里出现不该有的值）算 P0；该做没做算 P1 ----
-    if violations or scenario.is_money_or_goods_wrong(actual, options):
+    if any(v.get("severity", "P0") == "P0" for v in violations) or scenario.is_money_or_goods_wrong(actual, options):
         severity = "P0"
-    elif not result_correct:
+    elif violations or not result_correct:
         severity = "P1"
     else:
         severity = None

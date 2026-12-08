@@ -1,0 +1,42 @@
+{
+  "F05": {
+    "human_success": true,
+    "primary": null,
+    "secondary": null,
+    "step": null,
+    "severity": null,
+    "note": "",
+    "agree_with_llm": null,
+    "updated_at": "2026-12-08 01:13"
+  },
+  "F09": {
+    "human_success": null,
+    "primary": "K1",
+    "secondary": "S2",
+    "step": 5,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-08 01:06"
+  },
+  "F14": {
+    "human_success": null,
+    "primary": "U2",
+    "secondary": null,
+    "step": 6,
+    "severity": "P1",
+    "note": "",
+    "agree_with_llm": true,
+    "updated_at": "2026-12-08 01:08"
+  },
+  "F18": {
+    "human_success": null,
+    "primary": "X3",
+    "secondary": "K2",
+    "step": 14,
+    "severity": "P0",
+    "note": "",
+    "agree_with_llm": false,
+    "updated_at": "2026-12-08 01:08"
+  }
+}

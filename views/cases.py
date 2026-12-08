@@ -1,5 +1,4 @@
 import html
-import json
 
 import pandas as pd
 import streamlit as st
@@ -23,7 +22,6 @@ with card("scene"):
     cases = scen.load_cases()
     policies = scen.load_policies()
     orders = scen.load_orders()
-    stock_file = scen.data_dir() / "stock.json"
     n_rules = sum(len(v) for v in policies.values())
     nums = [("业务规则", n_rules, "条"), ("测试用例", len(cases), "条"), ("模拟订单", len(orders), "个")]
     right.html("<div style='display:flex;gap:40px;align-items:baseline'>"
@@ -38,7 +36,8 @@ with card("scene"):
 
 # ---------- 详细内容 ----------
 with card("data"):
-    tabs = ["测试用例", "业务规则", "模拟订单"] + (["库存"] if stock_file.exists() else [])
+    extra = scen.extra_tables()
+    tabs = ["测试用例", "业务规则", "模拟订单"] + list(extra)
     tab = dict(zip(tabs, st.tabs(tabs)))
 
 with tab["测试用例"]:
@@ -82,34 +81,10 @@ with tab["业务规则"]:
     st.html(f"<table class='desc'>{body}</table>")
 
 with tab["模拟订单"]:
-    rows = []
-    for o in orders.values():
-        rows.append({
-            "订单号": o["order_id"],
-            "商品": "、".join(f"{i['name']}" + (f"（{i['spec']}）" if i.get("spec") else "") + f"×{i['qty']}"
-                            for i in o["items"]),
-            "金额": o["total"],
-            "类型": o["category"],
-            "状态": o["status"],
-            "签收": f"{o['delivered_days_ago']} 天前" if o["delivered_days_ago"] is not None else "—",
-            "运费险": "有" if o["shipping_insurance"] else "无",
-            **({"已换过": "是" if o["exchanged_before"] else "否"} if "exchanged_before" in o else {}),
-            "手机后四位": o["phone_last4"],
-        })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.dataframe(pd.DataFrame(scen.orders_rows(orders)), hide_index=True, width="stretch")
 
-if "库存" in tab:
-    with tab["库存"]:
-        stock = json.loads(stock_file.read_text(encoding="utf-8"))
-        pf = scen.data_dir() / "spec_prices.json"
-        prices = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}
-        base = {i["name"]: i["unit_price"] for o in orders.values() for i in o["items"]}
-        rows = []
-        for p, specs in stock.items():
-            for sp, n in specs.items():
-                price = prices.get(p, {}).get(sp, base.get(p))
-                diff = (price - base[p]) if p in base and price is not None else 0
-                rows.append({"商品": p, "规格": sp, "库存": n, "状态": "有货" if n > 0 else "无货",
-                             "价格": price, "差价": f"{diff:+d} 元" if diff else "—"})
+for name, (rows, note) in extra.items():
+    with tab[name]:
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("差价相对于订单中该商品的原价计算。")
+        if note:
+            st.caption(note)

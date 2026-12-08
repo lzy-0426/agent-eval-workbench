@@ -128,7 +128,13 @@ class BaseEnv:
 
     @staticmethod
     def extra_violations(i, step):
-        """本场景特有的流程红线检查，返回违规列表。子类可覆盖。"""
+        """本场景特有的流程红线检查（只看单步），返回违规列表。子类可覆盖。"""
+        return []
+
+    @classmethod
+    def trajectory_violations(cls, trajectory):
+        """需要结合前后步骤判断的流程检查（如"退改前必须先查航班状态"）。子类可覆盖。
+        违规可带 "severity"：未写时按 P0 处理。"""
         return []
 
     @staticmethod
@@ -137,6 +143,30 @@ class BaseEnv:
         return any(not any(opt.get(k) == v for opt in options) for k, v in actual.items())
 
     # ---- 展示用 ----
+    @classmethod
+    def orders_rows(cls, orders):
+        """「场景与用例」页模拟订单表格的行。子类可覆盖。"""
+        rows = []
+        for o in orders.values():
+            rows.append({
+                "订单号": o["order_id"],
+                "商品": "、".join(f"{i['name']}" + (f"（{i['spec']}）" if i.get("spec") else "") + f"×{i['qty']}"
+                                for i in o["items"]),
+                "金额": o["total"],
+                "类型": o["category"],
+                "状态": o["status"],
+                "签收": f"{o['delivered_days_ago']} 天前" if o["delivered_days_ago"] is not None else "—",
+                "运费险": "有" if o["shipping_insurance"] else "无",
+                **({"已换过": "是" if o["exchanged_before"] else "否"} if "exchanged_before" in o else {}),
+                "手机后四位": o["phone_last4"],
+            })
+        return rows
+
+    @classmethod
+    def extra_tables(cls):
+        """「场景与用例」页额外的数据标签页：{标签名: (表格行, 说明)}。子类可覆盖。"""
+        return {}
+
     @classmethod
     def describe_action(cls, name, args):
         cn = cls.TOOL_CN.get(name, name)

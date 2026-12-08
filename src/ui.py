@@ -243,6 +243,17 @@ def case_dimensions(result):
     return dims
 
 
+def effective_severity(verdict, attr, ann):
+    """严重等级：人工确认过的以人工为准；否则取 LLM 预标，但规则判为 P0 的不能被 LLM 降级
+    （产品决策：规则判为 P0 的，人工确认后才能降级）。"""
+    if ann and ann.get("primary"):
+        return ann.get("severity") or verdict["severity"]
+    llm_sev = (attr or {}).get("severity")
+    if verdict.get("severity") == "P0":
+        return "P0"
+    return llm_sev or verdict.get("severity")
+
+
 def issue_types(result):
     """判官指出的问题涉及的类型集合；没有问题返回空集合，尚未分类返回 None。"""
     judge = result.get("judge") or {}
@@ -295,7 +306,7 @@ def rows_for_run(run):
             "交接有误": bool((r.get("handoff") or {}).get("errors")),
             "已人工复核": bool(ann),
             "人工改判": bool(ann and ann.get("human_success") is not None and ann["human_success"] != v["success"]),
-            "严重等级": (attr or {}).get("severity") or (v["severity"] if success is False else None),
+            "严重等级": effective_severity(v, attr, ann) if success is False else None,
             "主因": (attr or {}).get("primary"),
             "次因": (attr or {}).get("secondary"),
             "已人工确认": bool(ann and ann.get("primary")),
